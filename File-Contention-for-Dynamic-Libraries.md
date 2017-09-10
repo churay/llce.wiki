@@ -11,6 +11,8 @@ If the process loaded this library previously, it will simply return a pointer t
 
 With these interactions in mind, it's easy to see that file contention at the system level is a minor concern; the only opportunity for this to occur is immediately after `dlopen` is called, which will not cause issues unless a different process holds the library's file handle during this brief time window. The main cause for concern is the internal reference counter; the process needs to be careful to call `dlclose` an appropriate number of times so that the library code is unloaded from system memory and can be cleanly reloaded.  As long as the application is careful about only calling `dlopen` once per library and this application is the only one to use these libraries (which is the case for `llce`), then complications are unlikely.
 
+*NOTE*: This needs to be updated a bit since apparently `dlopen` creates a memory-mapped file, which can lead to the library file being subsequently opened if the `RTD_LAZY` flag was used.
+
 ## References ##
 
 1. [What are File Descriptors?](https://stackoverflow.com/a/5256705)
